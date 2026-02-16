@@ -1,0 +1,71 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.slider {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Esconde as imagens que estão fora da tela */
+}
+
+.slides {
+  width: 300%; /* 3 imagens x 100% cada */
+  height: 100%;
+  display: flex;
+}
+
+.slides input {
+  display: none; /* Esconde os botões de rádio padrão */
+}
+
+.slide {
+  width: 33.33%; /* 1/3 do tamanho total do container .slides */
+  height: 100%;
+  transition: 0.8s; /* Velocidade da transição */
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Faz a imagem cobrir tudo sem achatar */
+}
+
+/* Lógica do Seletor ~ (Irmão Geral) */
+#radio1:checked ~ .first {
+  margin-left: 0;
+}
+
+#radio2:checked ~ .first {
+  margin-left: -33.33%;
+}
+
+#radio3:checked ~ .first {
+  margin-left: -66.66%;
+}
+
+/* Estilização dos botões de navegação manual */
+.navigation-manual {
+  position: absolute;
+  width: 100vw;
+  margin-top: -50px; /* Posiciona os botões no fundo da tela */
+  display: flex;
+  justify-content: center;
+}
+
+.manual-btn {
+  border: 2px solid #fff;
+  padding: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.manual-btn:not(:last-child) {
+  margin-right: 40px;
+}
+
+.manual-btn:hover {
+  background-color: #fff;
+}
