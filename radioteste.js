@@ -27,7 +27,7 @@ checkboxes.forEach((check) => {
     startAutoPlay();
   });
 });
-
+// add new branch
 // Função de Transição Automática
 function startAutoPlay() {
   clearInterval(slideInterval);
